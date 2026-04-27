@@ -1,0 +1,51 @@
+name: Expire tweets
+
+on:
+  workflow_dispatch:
+    inputs:
+      cutoff_date:
+        description: 'Delete tweets created before this ISO date'
+        required: false
+        default: '2023-01-01'
+      max_deletes:
+        description: 'Maximum deletions per run'
+        required: false
+        default: '50'
+
+permissions:
+  contents: write
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Delete expired tweets
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          CUTOFF_DATE: ${{ inputs.cutoff_date }}
+          MAX_DELETES_PER_RUN: ${{ inputs.max_deletes }}
+        run: npm start
+
+      - name: Commit updated state
+        run: |
+          if [[ -n "$(git status --porcelain state/deleted-ids.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/deleted-ids.json
+            git commit -m "chore: update deleted tweet state"
+            git push
+          else
+            echo "No state changes to commit."
+          fi

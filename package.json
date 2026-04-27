@@ -1,30 +1,30 @@
 {
   "name": "expire-tweets",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Delete old tweets from your X account using a Twitter archive and the X API.",
+  "main": "dist/index.js",
   "scripts": {
-    "start:dev": "nodemon ./server.ts",
-    "start:prod": "tsc && node ./dist/server.js",
-    "tsc": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "ts-node ./src/index.ts",
+    "build": "tsc",
+    "start:prod": "node ./dist/index.js",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
+  "keywords": [
+    "twitter",
+    "x",
+    "tweet",
+    "delete",
+    "archive"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^16.0.0",
-    "express": "^4.17.3",
-    "node-cron": "^3.0.0",
-    "twitter-api-v2": "^1.11.3"
+    "dotenv": "^16.4.5",
+    "twitter-api-v2": "^1.29.0"
   },
   "devDependencies": {
-    "@types/express": "^4.17.13",
-    "@types/node": "^17.0.23",
-    "@types/node-cron": "^3.0.1",
-    "eslint": "^8.13.0",
-    "nodemon": "^2.0.15",
-    "ts-node": "^10.7.0",
-    "typescript": "^4.6.3"
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
   }
 }
